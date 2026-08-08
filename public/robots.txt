@@ -1,0 +1,24 @@
+# Robots.txt for La Divina Pizza (Penedo - RJ)
+User-agent: *
+Allow: /
+
+# Allow AI & Search Engine Crawlers for GEO Optimization
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://ladivinapizza.com.br/sitemap.xml

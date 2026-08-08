@@ -1,0 +1,6 @@
+{
+  "name": "La Divina Pizza - Pizzaria & Trattoria",
+  "description": "Landing page de luxo e cardápio interativo para pizzaria artesanal e massas com pedida via WhatsApp, monte sua pizza e bordas recheadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

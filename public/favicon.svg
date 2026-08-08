@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="30" fill="#08080a" stroke="#f59e0b" stroke-width="2.5"/>
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Pizza / Flame Emblem -->
+  <path d="M32 12C32 12 24 22 24 29C24 33.4183 27.5817 37 32 37C36.4183 37 40 33.4183 40 29C40 22 32 12 32 12Z" fill="url(#goldGrad)"/>
+  <path d="M32 23C32 23 28 27.5 28 31C28 33.2091 29.7909 35 32 35C34.2091 35 36 33.2091 36 31C36 27.5 32 23 32 23Z" fill="#08080a"/>
+  <!-- Pizza Base Arc -->
+  <path d="M16 44C20.5 49 26 51 32 51C38 51 43.5 49 48 44" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+</svg>
