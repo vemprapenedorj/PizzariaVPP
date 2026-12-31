@@ -1,105 +1,58 @@
 import React from 'react';
-import { Flame, MapPin, Clock, Heart } from 'lucide-react';
-import { WhatsappIcon, InstagramIcon } from './SocialIcons';
+import { ArrowUpRight } from 'lucide-react';
+import { buildWhatsAppUrl, RESTAURANT_INFO } from '../data/trattoriaData';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#040406] border-t border-zinc-800/80 text-zinc-400 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
-          
-          {/* Brand Info */}
-          <div className="space-y-4 md:col-span-1">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 p-[1.5px]">
-                <div className="w-full h-full bg-[#0d0d12] rounded-full flex items-center justify-center">
-                  <Flame className="w-4 h-4 text-amber-400 fill-amber-400/30" />
-                </div>
-              </div>
-              <span className="font-serif-luxury text-xl font-bold text-white">
-                La Divina Pizza
-              </span>
-            </div>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Pizzaria artesanal & trattoria. Massa de fermentação natural 48h, bordas recheadas generosas e ingredientes selecionados com paixão.
+    <footer className="bg-[#1E1916] pt-16 pb-28 sm:pb-12 text-[#FBF6EC]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-4">
+            <p className="font-editorial text-4xl sm:text-5xl text-[#FBF6EC]">
+              {RESTAURANT_INFO.brand}
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#cc2366] text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform"
-                aria-label="Instagram"
-                title="Instagram La Divina"
-              >
-                <InstagramIcon className="w-5 h-5 text-white" />
-              </a>
-              <a
-                href="https://wa.me/5511999999999"
-                target="_blank"
-                rel="noreferrer"
-                className="w-10 h-10 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shadow-md hover:scale-110 hover:bg-[#20ba5a] transition-transform"
-                aria-label="WhatsApp"
-                title="WhatsApp La Divina"
-              >
-                <WhatsappIcon className="w-5 h-5 text-white" />
-              </a>
-            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#FBF6EC]/72">
+              {RESTAURANT_INFO.tagline}. Farinha italiana Tipo 00, forno a lenha e acolhimento
+              caloroso na Avenida das Mangueiras.
+            </p>
           </div>
 
-          {/* Links Quick Nav */}
-          <div>
-            <h4 className="font-serif-luxury font-bold text-white text-sm mb-4">Navegação Rápida</h4>
-            <ul className="space-y-2.5 text-xs">
-              <li><a href="#cardapio" className="hover:text-amber-400 transition-colors">Galeria do Cardápio</a></li>
-              <li><a href="#diferenciais" className="hover:text-amber-400 transition-colors">Bordas Recheadas</a></li>
-              <li><a href="#massas" className="hover:text-amber-400 transition-colors">Seção de Massas</a></li>
-              <li><a href="#depoimentos" className="hover:text-amber-400 transition-colors">Depoimentos dos Clientes</a></li>
-              <li><a href="#localizacao" className="hover:text-amber-400 transition-colors">Localização em Penedo</a></li>
+          <div className="md:col-span-3 space-y-3 text-sm">
+            <p className="font-poster text-xs uppercase tracking-[0.2em] text-[#D8E2C8]">
+              Navegação
+            </p>
+            <ul className="space-y-2 text-[#FBF6EC]/75">
+              <li><a href="#estrelas" className="hover:text-white transition">Estrelas da Casa</a></li>
+              <li><a href="#oficio" className="hover:text-white transition">Fermentação 48h</a></li>
+              <li><a href="#cardapio" className="hover:text-white transition">Cardápio Completo</a></li>
+              <li><a href="#salao" className="hover:text-white transition">Salão, Deck &amp; Eventos</a></li>
+              <li><a href="#reservas" className="hover:text-white transition">Reservas</a></li>
             </ul>
           </div>
 
-          {/* Horários */}
-          <div>
-            <h4 className="font-serif-luxury font-bold text-white text-sm mb-4">Horários de Atendimento</h4>
-            <ul className="space-y-2.5 text-xs text-zinc-400">
-              <li className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Ter - Dom: 18h00 às 23h45</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Sex - Sáb: 18h00 às 00h30</span>
-              </li>
-              <li className="text-zinc-500 pl-5">Segunda: Fechado</li>
-            </ul>
+          <div className="md:col-span-4 space-y-3 text-sm text-[#FBF6EC]/75">
+            <p className="font-poster text-xs uppercase tracking-[0.2em] text-[#D8E2C8]">
+              Visite a Casa
+            </p>
+            <p>{RESTAURANT_INFO.addressFull}</p>
+            <p>{RESTAURANT_INFO.hoursWeek}</p>
+            <p>{RESTAURANT_INFO.hoursWeekend}</p>
+            <a
+              href={buildWhatsAppUrl('Olá, La Divina! Vim pelo rodapé do site e gostaria de falar com vocês.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 pt-1 text-[#F2D5B8] hover:text-white font-medium"
+            >
+              WhatsApp {RESTAURANT_INFO.phoneDisplay}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
-
-          {/* Endereço */}
-          <div>
-            <h4 className="font-serif-luxury font-bold text-white text-sm mb-4">Localização & Salão</h4>
-            <div className="space-y-2 text-xs text-zinc-400">
-              <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>Avenida das Mangueiras, s/n - Penedo, RJ</span>
-              </p>
-              <p className="text-emerald-400 font-semibold pl-6">
-                Deck ao ar livre & Salão acolhedor
-              </p>
-            </div>
-          </div>
-
         </div>
 
-        {/* Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
-          <p>© 2026 La Divina Pizzaria & Trattoria. Todos os direitos reservados.</p>
-          <p className="flex items-center gap-1">
-            <span>Feito com paixão pela boa gastronomia</span>
-            <Heart className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-          </p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-[#FBF6EC]/55 sm:flex-row">
+          <p>© {new Date().getFullYear()} {RESTAURANT_INFO.fullName}. Todos os direitos reservados.</p>
+          <p>Fotografias editoriais ilustrativas via Unsplash · {RESTAURANT_INFO.instagramHandle}</p>
         </div>
-
       </div>
     </footer>
   );

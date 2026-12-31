@@ -1,56 +1,76 @@
-export type CategoryType = 'todas' | 'especiais' | 'tradicionais' | 'doces' | 'massas' | 'bebidas';
+export type MenuCategoryId =
+  | 'antipasti'
+  | 'especiais'
+  | 'classicas'
+  | 'massas'
+  | 'sobremesas'
+  | 'bebidas';
 
-export interface EdgeOption {
+export type DietaryBadge = 'Assinatura' | 'Mais Pedida' | 'Vegetariana' | 'Forno 450°C' | 'Feito na Casa';
+
+export interface TrattoriaMenuItem {
+  id: string;
+  name: string;
+  italianSub?: string;
+  category: MenuCategoryId;
+  price: number;
+  priceMedium?: number;
+  description: string;
+  image: string;
+  badges?: DietaryBadge[];
+  vegetarian?: boolean;
+  serves?: string;
+}
+
+export interface CrustOption {
   id: string;
   name: string;
   price: number;
   description: string;
-  isSweet?: boolean;
+  sweet?: boolean;
 }
 
-export interface MenuItem {
+export interface HouseStar {
   id: string;
-  name: string;
-  category: CategoryType;
-  price: number; // Base price for Large / standard size
-  description: string;
-  ingredients: string[];
+  title: string;
+  categoryLabel: string;
+  price: number;
+  caption: string;
   image: string;
-  rating: number;
-  prepTime: string;
-  tags?: ('mais_pedida' | 'especial_casa' | 'vegetariana' | 'sem_gluten' | 'doce')[];
-  isPizza?: boolean;
 }
 
-export interface CartItem {
-  cartId: string;
-  item: MenuItem;
-  size: 'media' | 'grande' | 'gigante';
-  sizeMultiplier: number;
-  selectedEdge?: EdgeOption;
-  secondaryItem?: MenuItem; // For meio-a-meio pizza
-  quantity: number;
-  notes?: string;
-  unitPrice: number;
+export interface CraftChapter {
+  step: string;
+  metric: string;
+  title: string;
+  summary: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
 }
 
-export interface Testimonial {
+export interface EventTier {
   id: string;
-  name: string;
-  role: string;
-  comment: string;
-  rating: number;
-  date: string;
-  avatar: string;
   tag: string;
+  title: string;
+  capacity: string;
+  description: string;
+  perks: string[];
+  ctaLabel: string;
+  whatsappText: string;
+  image: string;
 }
 
-export interface ReservationData {
-  name: string;
-  phone: string;
-  date: string;
-  time: string;
-  guests: number;
-  area: 'salao' | 'deck' | 'camarote';
-  specialNote?: string;
+export interface GuestReview {
+  id: string;
+  author: string;
+  context: string;
+  dishMentioned: string;
+  quote: string;
+  rating: number;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }

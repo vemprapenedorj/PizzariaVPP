@@ -1,171 +1,141 @@
-import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Flame, MapPin, Phone, Menu, X, Sparkles, Calendar } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { WhatsappIcon, InstagramIcon } from './SocialIcons';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { buildWhatsAppUrl, RESTAURANT_INFO } from '../data/trattoriaData';
 
-interface NavbarProps {
-  cartCount: number;
-  onOpenCart: () => void;
-  onOpenReservation: () => void;
-}
+const NAV_LINKS = [
+  { href: '#estrelas', label: 'Estrelas da Casa' },
+  { href: '#oficio', label: 'Fermentação 48h' },
+  { href: '#cardapio', label: 'Cardápio' },
+  { href: '#salao', label: 'Salão & Eventos' },
+  { href: '#reservas', label: 'Reservas' },
+];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  cartCount,
-  onOpenCart,
-  onOpenReservation
-}) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export const Navbar: React.FC = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Cardápio (Pizzas)', href: '#cardapio' },
-    { name: 'Diferenciais', href: '#diferenciais' },
-    { name: 'Massas', href: '#massas' },
-    { name: 'Depoimentos', href: '#depoimentos' },
-    { name: 'Localização', href: '#localizacao' }
-  ];
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#08080a]/90 backdrop-blur-md py-3 border-b border-zinc-800/80 shadow-2xl shadow-black/50'
-          : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 p-[1.5px] gold-glow transition-transform group-hover:scale-105">
-              <div className="w-full h-full bg-[#0d0d12] rounded-full flex items-center justify-center">
-                <Flame className="w-5 h-5 text-amber-400 fill-amber-400/30" />
-              </div>
-            </div>
-            <div>
-              <span className="font-serif-luxury text-xl sm:text-2xl font-bold tracking-tight text-white block leading-none">
-                La Divina
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400/90 font-medium block mt-0.5">
-                Pizzaria & Trattoria
-              </span>
-            </div>
+    <>
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#C13622] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#FBF6EC]"
+      >
+        Pular para o conteúdo
+      </a>
+
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'border-b border-[#DFD3BE] bg-[#FBF6EC]/95 text-[#1F1A17] backdrop-blur-md shadow-sm'
+            : 'border-b border-white/10 bg-[#1E1916]/55 text-[#FBF6EC] backdrop-blur-sm'
+        }`}
+      >
+        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+          <a href="#topo" className="flex flex-col leading-none group">
+            <span className="font-editorial text-2xl sm:text-[28px] tracking-tight">
+              {RESTAURANT_INFO.brand}
+            </span>
+            <span
+              className={`font-poster text-[10px] uppercase tracking-[0.26em] transition-colors ${
+                scrolled ? 'text-[#C13622]' : 'text-[#D8E2C8]'
+              }`}
+            >
+              Pizza &amp; Trattoria · Penedo
+            </span>
           </a>
 
-          {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
+          <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-8 text-sm font-medium">
+            {NAV_LINKS.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-zinc-300 hover:text-amber-400 transition-colors relative py-1 group"
+                className={`relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#C13622] after:transition-all hover:after:w-full ${
+                  scrolled ? 'text-[#5D5248] hover:text-[#1F1A17]' : 'text-[#FBF6EC]/85 hover:text-white'
+                }`}
               >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-400 transition-all duration-300 group-hover:w-full rounded-full" />
+                {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Cart Trigger */}
-            <button
-              onClick={onOpenCart}
-              className="relative p-2.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:text-amber-400 hover:border-amber-500/50 transition-all duration-300 group shadow-lg active:scale-95"
-              aria-label="Ver Pedido"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {cartCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-extrabold text-[11px] flex items-center justify-center rounded-full shadow-md"
-                >
-                  {cartCount}
-                </motion.span>
-              )}
-            </button>
-
-            {/* Instagram Official Icon Button (Rounded corners) */}
+          <div className="flex items-center gap-3">
             <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              title="Siga a La Divina no Instagram"
-              className="p-2.5 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#cc2366] text-white shadow-lg hover:scale-105 hover:brightness-110 transition-all active:scale-95 flex items-center justify-center"
+              href="#reservas"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#C13622] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#FBF6EC] transition duration-200 hover:bg-[#9E2A19] active:scale-[0.98]"
             >
-              <InstagramIcon className="w-5 h-5" />
+              Reservar mesa
+              <ArrowUpRight className="h-4 w-4" />
             </a>
 
-            {/* Direct WhatsApp Icon Button (Rounded corners, Icon Only) */}
-            <a
-              href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20ver%20o%20card%C3%A1pio%20e%20fazer%20um%20pedido%20na%20La%20Divina%20Pizza!"
-              target="_blank"
-              rel="noreferrer"
-              title="Falar no WhatsApp"
-              className="p-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-lg shadow-emerald-900/40 hover:scale-105 transition-all active:scale-95 flex items-center justify-center"
-            >
-              <WhatsappIcon className="w-5 h-5 text-white" />
-            </a>
-
-            {/* Mobile Hamburger Toggle */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900/80 border border-zinc-800"
-              aria-label="Abrir Menu"
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+              className={`flex h-11 w-11 items-center justify-center rounded-full border transition lg:hidden cursor-pointer ${
+                scrolled
+                  ? 'border-[#DFD3BE] bg-[#F2E8D5] text-[#1F1A17]'
+                  : 'border-white/25 bg-white/10 text-[#FBF6EC]'
+              }`}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#0a0a0f]/95 border-b border-zinc-800 backdrop-blur-xl px-6 py-6"
-          >
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-medium text-zinc-200 hover:text-amber-400 py-2 border-b border-zinc-800/50 flex items-center justify-between"
-                >
-                  <span>{link.name}</span>
-                  <span className="text-xs text-amber-500/60">→</span>
-                </a>
-              ))}
+      {/* Menu Mobile tela cheia */}
+      {mobileOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-[#173526] px-6 pt-28 pb-10 text-[#FBF6EC] lg:hidden"
+        >
+          <nav className="flex flex-col divide-y divide-white/15">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-5 font-editorial text-3xl text-[#FBF6EC] transition hover:text-[#D8E2C8]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-              <div className="pt-2">
-                <a
-                  href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido!"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#25D366] text-white font-extrabold text-sm shadow-lg shadow-emerald-900/40 active:scale-95"
-                >
-                  <WhatsappIcon className="w-5 h-5 text-white" />
-                  <span>Atendimento no WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+          <div className="space-y-4 border-t border-white/15 pt-6">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#D8E2C8]">
+              {RESTAURANT_INFO.addressShort} · {RESTAURANT_INFO.hoursShort}
+            </p>
+            <a
+              href={buildWhatsAppUrl('Olá, La Divina! Vim pelo site e gostaria de reservar uma mesa.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C13622] px-6 py-4 text-sm font-semibold text-[#FBF6EC]"
+            >
+              Reservar pelo WhatsApp
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
